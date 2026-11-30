@@ -3,7 +3,7 @@ import { Archivo_Black, Geist, Geist_Mono } from "next/font/google";
 import RuntimeMarker from "@/components/layout/RuntimeMarker";
 import SiteShell from "@/components/layout/SiteShell";
 import { isMaintenance } from "@/lib/site";
-import { homeSeo, pageMetadata, siteIcons, siteUrl } from "@/lib/seo";
+import { homeSeo, pageMetadata, siteUrl } from "@/lib/seo";
 import { Suspense } from "react";
 import { APP_ROOT_ID } from "@/components/core/modal/Modal";
 import { getSiteOrFallback } from "@/services/site-service";
@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     applicationName: site.name,
     ...pageMetadata(site, { title, description, path: "/" }),
-    icons: siteIcons(site),
+    icons: { icon: "/favicon.ico" },
     robots: isMaintenance(site) ? { index: false, follow: false } : { index: true, follow: true },
   };
 }

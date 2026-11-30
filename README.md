@@ -89,7 +89,7 @@ Everything search engines read comes from the API (the SEO tab and the general i
 
 - a title, description and canonical address for every page, including every page and category of the menu ("Karta pića: Vino (Strana 2)"),
 - Open Graph and Twitter cards with the sharing picture,
-- the **favicon is the site's logo** (`public/favicon.ico` is only a placeholder until a logo is uploaded),
+- the favicon is `public/favicon.ico`,
 - JSON-LD: a `LiquorStore` (name, address, phone, logo, Instagram) on the home page and an `ItemList` of `Product`s with prices and availability on the menu pages,
 - `robots.txt` and `sitemap.xml`, `lang="sr-Latn"`, one `h1` per page, real links for pagination and categories, and pictures through `next/image` (lazy loading, sizes, alt text from the dashboard).
 
