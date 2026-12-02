@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import MainButton from "@/components/core/buttons/MainButton";
 import MainLink from "@/components/core/buttons/MainLink";
@@ -27,6 +27,7 @@ const MapEmbed = ({ address, mapsHref, image }: Props) => {
   const { t } = useTranslation("g");
   const { consent } = useCookieConsent();
   const [isShown, setIsShown] = useState(false);
+  const handleShow = useCallback(() => setIsShown(true), []);
 
   if (consent === "accepted" || isShown) {
     return (
@@ -64,7 +65,7 @@ const MapEmbed = ({ address, mapsHref, image }: Props) => {
       {/* a drawn map (not of a real place) when no picture was uploaded: nothing of Google loads */}
       <Image src="/images/map-placeholder.svg" alt="" fill className="object-cover" />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-brand-dark/40 p-4 text-center">
-        <MainButton text={t("cookies.showMap")} variant="contained" size="medium" onClick={() => setIsShown(true)} />
+        <MainButton text={t("cookies.showMap")} variant="contained" size="medium" onClick={handleShow} />
         <Paragraph text={t("cookies.mapNote")} size="xs" color="white" align="center" className="max-w-xs" />
         <MainLink href={mapsHref} isExternal text={t("cookies.openMaps")} variant="text" size="small" />
       </div>

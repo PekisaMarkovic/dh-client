@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CartItemsStep from "@/components/cart/CartItemsStep";
 import CartSteps from "@/components/cart/CartSteps";
@@ -21,18 +21,21 @@ const CartDrawer = () => {
   const [step, setStep] = useState<Step>("cart");
   const [orderId, setOrderId] = useState<number | null>(null);
 
-  if (!isEnabled) return null;
-
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     close();
     // a sent order is done, the next time the cart starts from the beginning
     if (step === "sent") setStep("cart");
-  };
+  }, [close, step]);
 
-  const handleSent = (id: number) => {
+  const handleSent = useCallback((id: number) => {
     setOrderId(id);
     setStep("sent");
-  };
+  }, []);
+
+  const handleNext = useCallback(() => setStep("details"), []);
+  const handleBack = useCallback(() => setStep("cart"), []);
+
+  if (!isEnabled) return null;
 
   return (
     <SidePanel
@@ -45,8 +48,8 @@ const CartDrawer = () => {
     >
       {step !== "sent" && <CartSteps step={step === "cart" ? 1 : 2} />}
 
-      {step === "cart" && <CartItemsStep onNext={() => setStep("details")} />}
-      {step === "details" && <OrderDetailsStep onBack={() => setStep("cart")} onSent={handleSent} />}
+      {step === "cart" && <CartItemsStep onNext={handleNext} />}
+      {step === "details" && <OrderDetailsStep onBack={handleBack} onSent={handleSent} />}
       {step === "sent" && orderId && <OrderSentStep orderId={orderId} />}
     </SidePanel>
   );

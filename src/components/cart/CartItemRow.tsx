@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import QuantityStepper from "@/components/cart/QuantityStepper";
 import BottleIcon from "@/icons/BottleIcon";
@@ -12,6 +13,8 @@ import { formatPrice, lineTotalCents } from "@/utils/money";
 const CartItemRow = ({ item }: { item: CartItem }) => {
   const { t } = useTranslation("cart");
   const { setQuantity, remove } = useCart();
+  const handleRemove = useCallback(() => remove(item.drinkId), [remove, item.drinkId]);
+  const handleQuantity = useCallback((quantity: number) => setQuantity(item.drinkId, quantity), [setQuantity, item.drinkId]);
 
   return (
     <li className="flex gap-3 py-4">
@@ -28,7 +31,7 @@ const CartItemRow = ({ item }: { item: CartItem }) => {
           <p className="text-sm font-semibold leading-snug">{item.name}</p>
           <button
             type="button"
-            onClick={() => remove(item.drinkId)}
+            onClick={handleRemove}
             aria-label={t("remove", { name: item.name })}
             className="shrink-0 text-stone-500 transition hover:text-red-400"
           >
@@ -37,7 +40,7 @@ const CartItemRow = ({ item }: { item: CartItem }) => {
         </div>
         <p className="text-xs text-stone-400">{t("price", { price: formatPrice(item.price) })}</p>
         <div className="flex items-center justify-between gap-2">
-          <QuantityStepper name={item.name} value={item.quantity} onChange={(quantity) => setQuantity(item.drinkId, quantity)} />
+          <QuantityStepper name={item.name} value={item.quantity} onChange={handleQuantity} />
           <p className="font-bold text-brand">{t("price", { price: formatPrice(lineTotalCents(item.price, item.quantity) / 100) })}</p>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { ChangeEvent, FormEvent, useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { inputStyle } from "@/components/core/input/style";
 import SearchIcon from "@/icons/SearchIcon";
 
@@ -39,12 +39,26 @@ const DrinkSearch = ({ action, value, label, placeholder, keep }: Props) => {
   }, [value, isSearching]);
 
   // replace: every letter is not a step of the back button; a new search starts on the first page
-  const searchNow = (search: string) => {
-    sent.current = search;
-    const query = new URLSearchParams({ ...keep, ...(search ? { pretraga: search } : {}) });
+  const searchNow = useCallback(
+    (search: string) => {
+      sent.current = search;
+      const query = new URLSearchParams({ ...keep, ...(search ? { pretraga: search } : {}) });
 
-    startSearch(() => router.replace(query.size ? `${action}?${query}` : action, { scroll: false }));
-  };
+      startSearch(() => router.replace(query.size ? `${action}?${query}` : action, { scroll: false }));
+    },
+    [keep, action, router],
+  );
+
+  // Enter searches at once, without loading the whole page again (without JavaScript the form does it)
+  const handleSubmit = useCallback(
+    (event: FormEvent) => {
+      event.preventDefault();
+      if (text.trim() !== sent.current) searchNow(text.trim());
+    },
+    [text, searchNow],
+  );
+
+  const handleChange = useCallback((event: ChangeEvent<HTMLInputElement>) => setText(event.target.value), []);
 
   useEffect(() => {
     const search = text.trim();
@@ -57,16 +71,7 @@ const DrinkSearch = ({ action, value, label, placeholder, keep }: Props) => {
   });
 
   return (
-    <form
-      action={action}
-      role="search"
-      className="relative w-full sm:max-w-xs"
-      // Enter searches at once, without loading the whole page again (without JavaScript the form does it)
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (text.trim() !== sent.current) searchNow(text.trim());
-      }}
-    >
+    <form action={action} role="search" className="relative w-full sm:max-w-xs" onSubmit={handleSubmit}>
       {Object.entries(keep).map(([name, v]) => (
         <input key={name} type="hidden" name={name} value={v} />
       ))}
@@ -74,7 +79,7 @@ const DrinkSearch = ({ action, value, label, placeholder, keep }: Props) => {
         type="search"
         name="pretraga"
         value={text}
-        onChange={(event) => setText(event.target.value)}
+        onChange={handleChange}
         maxLength={100}
         aria-label={label}
         placeholder={placeholder}

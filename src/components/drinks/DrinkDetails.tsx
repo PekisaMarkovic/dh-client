@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import Modal from "@/components/core/modal/Modal";
@@ -17,14 +17,15 @@ import { IDrink } from "@/interfaces";
 const DrinkDetails = ({ drink }: { drink: IDrink }) => {
   const { t } = useTranslation(["drinks"]);
   const [isOpen, setIsOpen] = useState(false);
-  const close = () => setIsOpen(false);
+  const close = useCallback(() => setIsOpen(false), []);
+  const handleOpen = useCallback(() => setIsOpen(true), []);
   const description = drink.description?.trim();
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={handleOpen}
         aria-label={t("drinks:details", { name: drink.name })}
         className="absolute inset-0 z-[1] cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       />

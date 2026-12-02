@@ -45,6 +45,8 @@ const DrinksResults = async ({ state }: Props) => {
     ? t("drinks:resultsFor", { count: meta.totalItems, search: state.search })
     : t("drinks:results", { count: meta.totalItems });
 
+  const buildPageHref = (page: number) => menuHrefOf({ ...state, page });
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(menuJsonLd(site, items, firstPosition)) }} />
@@ -56,7 +58,7 @@ const DrinksResults = async ({ state }: Props) => {
       </div>
 
       <DrinksGrid drinks={items} />
-      <Pagination page={state.page} totalPages={totalPages} buildHref={(page) => menuHrefOf({ ...state, page })} />
+      <Pagination page={state.page} totalPages={totalPages} buildHref={buildPageHref} />
     </>
   );
 };

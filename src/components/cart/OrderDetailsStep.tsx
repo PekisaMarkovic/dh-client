@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import MainButton from "@/components/core/buttons/MainButton";
@@ -56,10 +56,12 @@ const OrderDetailsStep = ({ onBack, onSent }: Props) => {
     onError: showError,
   });
 
+  const onValid = useCallback((values: OrderDetailsValues) => mutate(values), [mutate]);
+
   return (
     <FormProvider {...methods}>
       <form
-        onSubmit={methods.handleSubmit((values) => mutate(values))}
+        onSubmit={methods.handleSubmit(onValid)}
         noValidate
         // the scrollbar goes into the padding of the panel; nothing scrolls sideways
         className="-mr-4 flex flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto pr-4"
