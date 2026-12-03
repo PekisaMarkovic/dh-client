@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageSections from "@/components/sections/PageSections";
 import { findPage, HOME_SLUG } from "@/lib/site";
-import { pageMetadata, pageSeo } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdString, localBusinessJsonLd, pageMetadata, pageSeo } from "@/lib/seo";
 import { getSiteOrFallback } from "@/services/site-service";
 
 type Props = {
@@ -27,7 +27,15 @@ const Page = async ({ params }: Props) => {
   // a draft page is not in the list, so it is a 404 like an address that does not exist
   if (stranica === HOME_SLUG || !page) notFound();
 
-  return <PageSections page={page} site={site} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString([localBusinessJsonLd(site), breadcrumbJsonLd(site, page)]) }}
+      />
+      <PageSections page={page} site={site} />
+    </>
+  );
 };
 
 export default Page;

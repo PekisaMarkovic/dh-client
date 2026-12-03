@@ -46,7 +46,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     applicationName: site.name,
     ...pageMetadata(site, { title, description, path: "/" }),
-    icons: { icon: "/favicon.ico" },
     robots: isMaintenance(site) ? { index: false, follow: false } : { index: true, follow: true },
   };
 }

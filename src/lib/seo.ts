@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IDrink, IImage, ISite } from "@/interfaces";
+import { IDrink, IImage, IPage, ISite } from "@/interfaces";
 import { findPage, HOME_SLUG, MENU_SLUG, text } from "@/lib/site";
 import { DEFAULT_LANGUAGE, OG_LOCALE } from "@/translations/config";
 
@@ -67,6 +67,25 @@ export const localBusinessJsonLd = (site: ISite) => ({
   ...(site.logo ? { logo: site.logo.url } : {}),
   image: [shareImage(site, HOME_SLUG)?.url, heroImage(site)?.url, site.logo?.url].filter(Boolean),
   ...(site.instagram ? { sameAs: [site.instagram] } : {}),
+});
+
+/** The name of the site, shown by Google above the address of a result */
+export const webSiteJsonLd = (site: ISite) => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  ...(site.city ? { alternateName: `${site.name} ${site.city}` } : {}),
+  url: `${siteUrl}/`,
+});
+
+/** Where a page is on the site (home > page), shown by Google instead of the bare address */
+export const breadcrumbJsonLd = (site: ISite, page: IPage) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: site.name, item: siteUrl },
+    { "@type": "ListItem", position: 2, name: page.title, item: `${siteUrl}/${page.slug}` },
+  ],
 });
 
 /** The page of the drinks menu for Google: a list of the drinks with their prices */
