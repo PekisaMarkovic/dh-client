@@ -3,6 +3,7 @@ import Heading from "@/components/core/typography/Heading";
 import Faq from "@/components/sections/Faq";
 import DrinksTeaser from "@/components/sections/DrinksTeaser";
 import Hero from "@/components/sections/Hero";
+import Categories from "@/components/sections/Categories";
 import ContactSection from "@/components/sections/ContactSection";
 import Info from "@/components/sections/Info";
 import Story from "@/components/sections/Story";
@@ -20,6 +21,7 @@ const SECTIONS: { [Type in SectionType]: ComponentType<{ section: Extract<ISecti
   text: TextSection,
   contact: ContactSection,
   faq: Faq,
+  categories: Categories,
 };
 
 /**
