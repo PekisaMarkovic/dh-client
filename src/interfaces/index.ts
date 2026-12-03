@@ -108,7 +108,7 @@ export interface IPage {
   /** in the main menu of the header (at most 5), else in the footer */
   isInMenu: boolean;
   // image is the picture shown when the page is shared
-  seo: { title: Text; description: Text; image: IImage | null };
+  seo: { title: Text; description: Text; ogTitle: Text; ogDescription: Text; image: IImage | null };
   sections: ISection[];
 }
 

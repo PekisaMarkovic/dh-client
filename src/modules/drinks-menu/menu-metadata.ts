@@ -10,7 +10,7 @@ export const menuMetadata = async (searchParams: SearchParams, slugParam: SlugPa
   const categories = await getCategories();
   const state = await readMenuState(searchParams, slugParam, categories);
   const site = await getSiteOrFallback();
-  const { title, description } = menuSeo(site);
+  const { title, description, ogTitle, ogDescription } = menuSeo(site);
 
   const fullTitle = [
     state.category ? `${title}: ${state.category.name}` : title,
@@ -19,7 +19,14 @@ export const menuMetadata = async (searchParams: SearchParams, slugParam: SlugPa
     .filter(Boolean)
     .join(" ");
 
-  const metadata = pageMetadata(site, { title: fullTitle, description, path: menuHrefOf(state) });
+  const metadata = pageMetadata(site, {
+    title: fullTitle,
+    description,
+    // a category or a later page has its own title, so it is shared with that one
+    ogTitle: fullTitle === title ? ogTitle : undefined,
+    ogDescription,
+    path: menuHrefOf(state),
+  });
 
   // Google indexes the menu and the page of every category; a search or another page size shows the same drinks again
   const isIndexed = !state.search && state.perPage === DRINKS_PAGE_SIZE;

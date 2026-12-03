@@ -12,28 +12,32 @@ const ogImages = (image: IImage | null, fallbackAlt: string) =>
 const shareImage = (site: ISite, slug: string) => findPage(site, slug)?.seo.image ?? findPage(site, HOME_SLUG)?.seo.image ?? null;
 
 /** The title, the description, the pictures and the canonical address of a page, for Google and for the social networks (Open Graph, Twitter) */
-export const pageMetadata = (site: ISite, page: { title: string; description?: string; path: string; slug?: string }): Metadata => {
+export const pageMetadata = (
+  site: ISite,
+  page: { title: string; description?: string; ogTitle?: string; ogDescription?: string; path: string; slug?: string },
+): Metadata => {
   const image = shareImage(site, page.slug ?? HOME_SLUG);
+  const shared = { title: page.ogTitle || page.title, description: page.ogDescription || page.description };
 
   return {
-  title: { absolute: page.title },
-  description: page.description,
-  alternates: { canonical: page.path },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: page.title,
+    title: { absolute: page.title },
     description: page.description,
-    url: page.path,
-    locale: OG_LOCALE[DEFAULT_LANGUAGE],
-    images: ogImages(image, site.name),
-  },
-  twitter: {
-    card: image ? "summary_large_image" : "summary",
-    title: page.title,
-    description: page.description,
-    images: image ? [image.url] : undefined,
-  },
+    alternates: { canonical: page.path },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      title: shared.title,
+      description: shared.description,
+      url: page.path,
+      locale: OG_LOCALE[DEFAULT_LANGUAGE],
+      images: ogImages(image, site.name),
+    },
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title: shared.title,
+      description: shared.description,
+      images: image ? [image.url] : undefined,
+    },
   };
 };
 
@@ -41,7 +45,12 @@ export const pageMetadata = (site: ISite, page: { title: string; description?: s
 export const pageSeo = (site: ISite, slug: string) => {
   const seo = findPage(site, slug)?.seo;
 
-  return { title: text(seo?.title) || site.name, description: text(seo?.description) || undefined };
+  return {
+    title: text(seo?.title) || site.name,
+    description: text(seo?.description) || undefined,
+    ogTitle: text(seo?.ogTitle) || undefined,
+    ogDescription: text(seo?.ogDescription) || undefined,
+  };
 };
 
 export const homeSeo = (site: ISite) => pageSeo(site, HOME_SLUG);

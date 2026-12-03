@@ -40,12 +40,12 @@ export const viewport: Viewport = {
 // A draft site is hidden from Google until it is published.
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteOrFallback();
-  const { title, description } = homeSeo(site);
+  const seo = homeSeo(site);
 
   return {
     metadataBase: new URL(siteUrl),
     applicationName: site.name,
-    ...pageMetadata(site, { title, description, path: "/" }),
+    ...pageMetadata(site, { ...seo, path: "/" }),
     robots: isMaintenance(site) ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
