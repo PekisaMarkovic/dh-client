@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // every visitor gets the title and the description in <head>: streamed into <body> (the default for browsers) Lighthouse and SEO tools do not see them
+  htmlLimitedBots: /.*/,
   turbopack: {
     rules: {
       "*.css": {
