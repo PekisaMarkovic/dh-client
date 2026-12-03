@@ -45,7 +45,7 @@ export interface ICategory {
 type Text = string | null;
 
 /** The kinds of sections a page can have, the site has one component per kind */
-export type SectionType = "hero" | "featured" | "story" | "info" | "text" | "contact";
+export type SectionType = "hero" | "featured" | "story" | "info" | "text" | "contact" | "faq";
 
 // every section of a page, a text that is null is not filled in (the section leaves it out)
 export interface IHeroSection {
@@ -99,7 +99,20 @@ export interface IContactSection {
   type: "contact";
 }
 
-export type ISection = IHeroSection | IFeaturedSection | IStorySection | IInfoSection | ITextSection | IContactSection;
+export interface IFaqItem {
+  question: string;
+  answer: string;
+}
+
+/** questions and answers, each opens with a click */
+export interface IFaqSection {
+  sectionId: number;
+  type: "faq";
+  title: Text;
+  faq: IFaqItem[];
+}
+
+export type ISection = IHeroSection | IFeaturedSection | IStorySection | IInfoSection | ITextSection | IContactSection | IFaqSection;
 
 /** A published page: its address ("" is the home page), what Google shows and its sections in order */
 export interface IPage {

@@ -97,6 +97,19 @@ export const breadcrumbJsonLd = (site: ISite, page: IPage) => ({
   ],
 });
 
+/** The questions of all the FAQ sections of a page for Google (one block per page), null when it has none */
+export const faqJsonLd = (page: IPage) => {
+  const items = page.sections.flatMap((section) => (section.type === "faq" ? (section.faq ?? []) : []));
+
+  if (!items.length) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+  };
+};
+
 /** The page of the drinks menu for Google: a list of the drinks with their prices */
 export const menuJsonLd = (site: ISite, drinks: IDrink[], firstPosition: number) => ({
   "@context": "https://schema.org",

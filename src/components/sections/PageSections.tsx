@@ -1,5 +1,6 @@
 import { ComponentType } from "react";
 import Heading from "@/components/core/typography/Heading";
+import Faq from "@/components/sections/Faq";
 import DrinksTeaser from "@/components/sections/DrinksTeaser";
 import Hero from "@/components/sections/Hero";
 import ContactSection from "@/components/sections/ContactSection";
@@ -7,6 +8,7 @@ import Info from "@/components/sections/Info";
 import Story from "@/components/sections/Story";
 import TextSection from "@/components/sections/TextSection";
 import { IPage, ISection, ISite, SectionType } from "@/interfaces";
+import { faqJsonLd, jsonLdString } from "@/lib/seo";
 import { HOME_SLUG } from "@/lib/site";
 
 /** One component per kind of section: a new kind is added here and TypeScript asks for its component */
@@ -17,6 +19,7 @@ const SECTIONS: { [Type in SectionType]: ComponentType<{ section: Extract<ISecti
   info: Info,
   text: TextSection,
   contact: ContactSection,
+  faq: Faq,
 };
 
 /**
@@ -26,8 +29,11 @@ const SECTIONS: { [Type in SectionType]: ComponentType<{ section: Extract<ISecti
 const PageSections = ({ page, site }: { page: IPage; site: ISite }) => {
   const mainHero = page.sections.find((section) => section.type === "hero");
 
+  const faq = faqJsonLd(page);
+
   return (
     <>
+      {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faq) }} />}
       {!mainHero && (
         <div className="mx-auto max-w-3xl px-4 pt-16">
           <Heading as="h1" size="4xl" text={page.slug === HOME_SLUG ? site.name : page.title} />
