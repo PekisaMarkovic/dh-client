@@ -7,6 +7,12 @@
   "empty": "Trenutno nema pića na karti.",
   "loadError": "Karta pića trenutno nije dostupna.",
   "retry": "Pokušajte ponovo malo kasnije.",
+  "sortBy": "Sortiraj",
+  "sort": {
+    "name": "Naziv",
+    "price_asc": "Cena: od najjeftinijeg",
+    "price_desc": "Cena: od najskupljeg"
+  },
   "perPage": "Pića po strani",
   "loading": "Učitavanje pića…",
   "categories": "Kategorije pića",

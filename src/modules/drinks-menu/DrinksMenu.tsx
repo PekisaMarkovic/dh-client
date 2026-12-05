@@ -22,9 +22,13 @@ const DrinksMenu = async ({ searchParams, slugParam }: Props) => {
   const categories = await getCategories();
   const state = await readMenuState(searchParams, slugParam, categories);
   // what the search form keeps (the category is in its path): a new search starts again on the first page
-  const keep: Record<string, string> = state.perPage !== DRINKS_PAGE_SIZE ? { perPage: String(state.perPage) } : {};
+  const keep: Record<string, string> = {
+    ...(state.perPage !== DRINKS_PAGE_SIZE && { perPage: String(state.perPage) }),
+    ...(state.sort && { sort: state.sort }),
+  };
 
   const buildCategoryHref = (category: ICategory | null) => menuHrefOf({ ...state, category, page: 1 });
+
   const buildPerPageHref = (perPage: number) => menuHrefOf({ ...state, perPage, page: 1 });
 
   return (

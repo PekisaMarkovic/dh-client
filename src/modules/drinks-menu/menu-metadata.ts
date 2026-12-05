@@ -28,8 +28,8 @@ export const menuMetadata = async (searchParams: SearchParams, slugParam: SlugPa
     path: menuHrefOf(state),
   });
 
-  // Google indexes the menu and the page of every category; a search or another page size shows the same drinks again
-  const isIndexed = !state.search && state.perPage === DRINKS_PAGE_SIZE;
+  // Google indexes the menu and the page of every category; a search, a sort or another page size shows the same drinks again
+  const isIndexed = !state.search && !state.sort && state.perPage === DRINKS_PAGE_SIZE;
 
   return isIndexed ? metadata : { ...metadata, robots: { index: false } };
 };
